@@ -89,3 +89,9 @@ Phase 1 rechecked with npm ls --depth=0, TypeScript and HTTP 200. Supabase SSR 0
 - npm run lint produced no diagnostics. npm run typecheck passed.
 - Next.js 16.5.2 started on localhost port 3000 outside the sandbox after spawn EPERM. Chrome passed scripts/smoke.mjs for HTTP 200, title, heading, five categories, Tailwind display, no horizontal overflow at 375px and no uncaught page errors. A subsequent curl check returned 200.
 - Production build and external services were not tested. No outstanding foundation blocker.
+
+## Independent CARE design preview
+
+This private copy is based on Vanshikha Nagarajan's CARE at 4a9ff73. Local configuration and source history were excluded. Run npm ci and npm run dev, then open /preview to explore sample data without Supabase. Preview edits reset on navigation. The authenticated routes still require a separately configured project. Sample photographs are generated illustrations, not product evidence.
+
+The preview shares the profile, shelf, and routine components. Typecheck and ESLint passed. Headless Chrome checked login, shelf, profile and routine at 1440 and 390 pixels with reduced motion, including product search and opening details. No authenticated database tests or live catalogue writes were performed.

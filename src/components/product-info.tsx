@@ -10,7 +10,7 @@ export function Picture({item}:{item:Item}){
       // eslint-disable-next-line @next/next/no-img-element
       <img className="min-h-0 h-full w-full object-contain" loading="lazy" src={item.image_url} alt={item.name} onError={()=>setFailed(item.image_url??"")} referrerPolicy="no-referrer" />
       : "No image available"}
-    {item.image_url && <small>{item.evidence?.imageStatus?.includes("UK")?"UK pack · ":""}{item.evidence?.imageStatus?.includes("European")?"EU pack · ":""}OBF · CC BY-SA</small>}
+    {item.image_url && !item.image_url.startsWith("/still") && <small>{item.evidence?.imageStatus?.includes("UK")?"UK pack · ":""}{item.evidence?.imageStatus?.includes("European")?"EU pack · ":""}OBF · CC BY-SA</small>}
   </div>;
 }
 

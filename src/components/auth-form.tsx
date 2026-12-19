@@ -46,8 +46,8 @@ export function AuthForm({ initial, notice = "" }: { initial: Mode; notice?: str
   }
 
   return <>
-    <h1>{mode}</h1>
-    {!configured && <p role="alert">Supabase setup required. Add the project URL and publishable key to .env.local and restart CARE.</p>}
+    <h1>{mode==="Login"?"Welcome back":mode}</h1>
+    {!configured && <p className="offline">Sign-in is offline. Explore CARE with sample products.</p>}
     <form key={mode} onSubmit={submit}>
       <fieldset disabled={!configured || busy} className="grid gap-4">
         {mode !== "Change password" && <label>Email<input name="email" type="email" autoComplete="email" required /></label>}
@@ -55,6 +55,7 @@ export function AuthForm({ initial, notice = "" }: { initial: Mode; notice?: str
         <button className="primary">{busy ? "Please wait…" : mode}</button>
       </fieldset>
     </form>
+    <a className="tour" href="/preview">Explore the preview ↗</a>
     <p className="auth-message" role="status">{message}</p>
     {mode !== "Change password" && (["Login","Register","Reset password"] as const).filter(m => m !== mode).map(m =>
       <button className="mr-5 underline" key={m} disabled={busy} onClick={() => { reveal(false); setMode(m); setMessage(""); }}>{m === "Reset password" ? "Forgot password?" : m}</button>)}

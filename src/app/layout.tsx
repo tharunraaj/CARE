@@ -1,5 +1,6 @@
 import "./globals.css";
 import "./workspace.css";
+import "./botanical.css";
 
 export const metadata = { title: "CARE | Personal care" };
 

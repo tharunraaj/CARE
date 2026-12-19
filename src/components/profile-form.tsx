@@ -4,11 +4,11 @@ import { useActionState, useState } from "react";
 import { sections, maxLength, isList } from "@/lib/profile";
 import { saveProfile } from "@/server/profile";
 
-export function ProfileForm({ email, initial }: { email: string; initial: Record<string,string> }) {
+export function ProfileForm({ email, initial, preview }: { preview?:boolean; email: string; initial: Record<string,string> }) {
   const [values, setValues] = useState(initial);
   const [message, submit, pending] = useActionState(saveProfile, "");
   const [dirty, setDirty] = useState(false);
-  return <form className="assessment" action={submit} onSubmit={() => setDirty(false)}>
+  return <form className="assessment" action={preview?undefined:submit} onSubmit={e=>{if(preview)e.preventDefault();setDirty(false)}}>
     <p>Only your full name is required. Describe concerns in your own words.</p>
     {Object.entries({...sections,General:{allergies:sections.General.allergies,avoid:sections.General.avoid},Preferences:{fragrance:sections.General.fragrance,budget:sections.General.budget,other:sections.General.other}}).map(([title, group],index) => (
       <fieldset key={title} disabled={pending} className="grid gap-4 md:grid-cols-2">
@@ -30,6 +30,6 @@ export function ProfileForm({ email, initial }: { email: string; initial: Record
       </fieldset>
     ))}
     <div className="save-bar"><button disabled={pending} className="primary">{pending ? "Saving…" : "Save profile"}</button>
-    <p role="status">{dirty ? "Unsaved changes" : pending ? "" : message}</p></div>
+    <p role="status">{dirty ? "Unsaved changes" : preview?"Preview only":message}</p></div>
   </form>;
 }

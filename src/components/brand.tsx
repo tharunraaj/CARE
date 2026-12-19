@@ -47,6 +47,7 @@ export function OpeningExperience({children,skip=false,signed=false}:{children:R
  function finish(){if(signed)location.replace("/profile");else set("ready");}
  return <main className={"opening "+stage}>
    <WaterBackground/>
+   <div className="still-life" aria-hidden="true"><div><span>CARE</span><p>Your daily<br/><em>ritual.</em></p></div></div>
    <div className="glass">
     <div className="identity"><CareLogo draw={stage==="draw"}/></div>
     <div className="credentials" inert={stage!=="ready"}>{children}</div>

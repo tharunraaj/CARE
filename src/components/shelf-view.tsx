@@ -9,9 +9,11 @@ import { Picture,ProductInfo } from "./product-info";
 
 type Panel = {kind:"detail";item:Details}|{kind:"manual";code?:string;row?:Owned}|
   {kind:"private"|"edit"|"remove";row:Owned}|{kind:"demo"};
-type Props = {owned:Owned[];catalogue:Item[];categories:Category[];development:boolean};
+type Props = {preview?:boolean;owned:Owned[];catalogue:Item[];categories:Category[];development:boolean};
 
-export function ShelfView({owned,catalogue,categories,development}:Props){
+export function ShelfView({owned:original,catalogue,categories,development,preview}:Props){
+  const [sample,setSample]=useState(original);
+  const owned=preview?sample:original;
   const [browse,setBrowse]=useState(false);
   const [query,setQuery]=useState("");
   const [barcode,setBarcode]=useState("");
@@ -35,6 +37,15 @@ export function ShelfView({owned,catalogue,categories,development}:Props){
     setBrowse(next);setCategory("");setSub("");setExtra(null);setQuery("");setCamera(false);say("");fail("");
   }
   function change(input:ShelfChange){
+    if(preview){
+      if(input.kind==="remove")setSample(rows=>rows.filter(r=>r.id!==input.id));
+      if(input.kind==="manual"){
+        const entry:Owned={id:input.id||crypto.randomUUID(),custom_name:input.name,custom_barcode:input.barcode,
+          category_slug:input.category,custom_ingredients:input.ingredients,notes:input.notes,product_id:null,products:null};
+        setSample(rows=>input.id?rows.map(r=>r.id===input.id?entry:r):[entry,...rows]);
+      }
+      close();reset(false);say("Preview updated.");return;
+    }
     fail("");say("");
     start(async()=>{
       try{
@@ -89,11 +100,11 @@ export function ShelfView({owned,catalogue,categories,development}:Props){
     <fieldset disabled={busy}>
       <div className="collection-tools flex flex-wrap gap-2">
         <button aria-pressed={!browse} onClick={()=>reset(false)}>Owned ({owned.length})</button>
-        <button aria-pressed={browse} onClick={()=>reset(true)}>Catalogue</button>
+        {!preview&&<button aria-pressed={browse} onClick={()=>reset(true)}>Catalogue</button>}
         <button onClick={()=>show({kind:"manual",code:barcode})}><Plus size={17}/>Add manually</button>
         {development&&<button onClick={()=>show({kind:"demo"})}>Load demo shelf</button>}
       </div>
-      <div className="lookup"><form className="my-4 flex flex-wrap items-end gap-2" onSubmit={e=>{e.preventDefault();scanned(barcode)}}>
+      {preview?<div className="demo-search"><Search size={18}/><input aria-label="Search My Shelf" placeholder="Search your products" value={query} onChange={e=>setQuery(e.target.value)}/></div>:<div className="lookup"><form className="my-4 flex flex-wrap items-end gap-2" onSubmit={e=>{e.preventDefault();scanned(barcode)}}>
         <label className="grow">Barcode<input id="barcode" value={barcode} required pattern="[0-9]{8,14}" inputMode="numeric" placeholder="8–14 digits" onChange={e=>setBarcode(e.target.value)}/></label>
         <button className="primary">Look up</button>
         {!camera && <button type="button" title="Scan barcode" aria-label="Scan barcode" onClick={()=>setCamera(true)}><ScanBarcode size={19}/><span>Scan barcode</span></button>}
@@ -103,7 +114,7 @@ export function ShelfView({owned,catalogue,categories,development}:Props){
         <label className="grow">Name or brand<input value={query} required minLength={2} maxLength={90} onChange={e=>{setQuery(e.target.value);setExtra(null)}} placeholder="Filter by name or brand"/></label>
         <button title="Search catalogue" aria-label="Search catalogue"><Search size={18}/><span>Search catalogue</span></button>
       </form>
-      </div>
+      </div>}
       <div className="chips" aria-label="Filter products">
         {[{slug:"",name:"All categories"},...categories.filter(c=>!c.parent_slug)].map(c=>
          <button key={c.slug} aria-pressed={category===c.slug} onClick={()=>{setCategory(c.slug);setSub("")}}>{c.name}</button>)}
@@ -121,7 +132,7 @@ export function ShelfView({owned,catalogue,categories,development}:Props){
         {items.map(item=>{
           const row=onShelf(item);
           return <article key={item.id} className="flex min-w-0 flex-col gap-2 rounded-xl border border-[#cbd8cc] bg-white/60 p-4">
-            <Picture item={item}/><small>{title(item.category_slug)}</small>
+            {preview&&original.some(r=>r.id===item.id)?<div className="sample-photo" style={{backgroundImage:"url(/still"+[0,2,3,1][original.findIndex(r=>r.id===item.id)]+".webp)"}}/>:<Picture item={item}/>}<small>{title(item.category_slug)}</small>
             <span className="maker">{item.brand}</span><strong>{item.name}</strong><small>{item.size_text} {item.barcode}</small>
             {item.verification_status==="unreviewed"&&<small>Pending verification</small>}
             {row?.notes&&<span className="whitespace-pre-wrap">{row.notes}</span>}

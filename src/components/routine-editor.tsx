@@ -7,13 +7,13 @@ import {checkPackage,generateRoutine,saveRoutine} from "@/server/routine-actions
 import {groups,periods,weekdays,initial,omitted,expand,validatePlan,type Choice,type Draft,type Method} from "@/lib/routine";
 
 type State={choices:Choice[];drafts:Draft[];saved:boolean;skipped:number;method:Method};
-export function RoutineEditor({state}:{state:State}){
+export function RoutineEditor({state,preview}:{state:State;preview?:boolean}){
  const [choices,setChoices]=useState(state.choices);
  const [steps,setSteps]=useState(state.drafts);
  const [method,setMethod]=useState(state.method);
  const [dirty,mark]=useState(false);
  const [filter,select]=useState("");
- const [message,say]=useState(state.skipped?"Some saved steps need review after changes to your profile or shelf.":state.saved?"Saved routine loaded.":"Generate a plan or add individual eligible products.");
+ const [message,say]=useState(preview?"Example routine. Edit a step to try the schedule.":state.skipped?"Some saved steps need review after changes to your profile or shelf.":state.saved?"Saved routine loaded.":"Generate a plan or add individual eligible products.");
  const [problem,fail]=useState("");
  const [busy,start]=useTransition();
  const visible=(c:Choice)=>!filter||c.category===filter;
@@ -44,13 +44,14 @@ export function RoutineEditor({state}:{state:State}){
    fail("");say("Checking your shelf…");
    start(async()=>{
      try{
-       const result=await generateRoutine();
+       const result=preview?state:await generateRoutine();
        setChoices(result.choices);setSteps(result.drafts);setMethod(result.method);mark(true);select("");
        say(result.drafts.length?"Draft ready. Review the steps and save to keep them.":result.choices.some(c=>!c.blocked)?"Only optional reminders are available. Add them below as needed.":"No eligible products. Check the reasons below.");
      }catch{fail("Could not refresh your shelf. Your current plan is unchanged.");say("");}
    });
  }
  function save(){
+   if(preview){mark(false);say("Preview updated for this visit.");return;}
    fail("");
    try{validatePlan(choices,steps);}catch(e){fail(e instanceof Error?e.message:"Check the schedule.");return;}
    if(!steps.length&&state.saved&&!window.confirm("Save an empty plan and clear previous steps?"))return;

@@ -1,13 +1,19 @@
 "use client";
+import Link from "next/link";
 import {usePathname} from "next/navigation";
-import {CircleUserRound,ShelvingUnit,CalendarDays} from "lucide-react";
+import {CircleUserRound,ShelvingUnit,CalendarDays,ArrowUpRight} from "lucide-react";
 import {CareLogo} from "./brand";
 import {Logout} from "./auth-form";
 
-export function AppNavigation(){
+const pages=[["profile","My Profile",CircleUserRound],["shelf","My Shelf",ShelvingUnit],["routine","My Routine",CalendarDays]] as const;
+export function AppNavigation({demo}:{demo?:string}){
  const path=usePathname();
- return <header className="mast"><div><a className="home" href="/profile"><CareLogo/></a>
- <nav aria-label="Main">{([["profile","My Profile",CircleUserRound],["shelf","My Shelf",ShelvingUnit],["routine","My Routine",CalendarDays]] as const).map(([slug,label,Icon])=>
- <a key={slug} href={"/"+slug} aria-current={path==="/"+slug?"page":undefined}><Icon size={18}/>{label}</a>)}</nav>
- <Logout/></div></header>;
+ const current=demo||path.slice(1);
+ return <header className="mast"><div>
+ <Link className="home" href={demo?"/preview":"/profile"}><CareLogo/></Link>
+ <nav aria-label="Main" data-active={current}>{pages.map(([slug,label,Icon])=>
+ <Link key={slug} href={demo?"/preview?view="+slug:"/"+slug} aria-current={current===slug?"page":undefined}>
+ <Icon size={17}/>{label}</Link>)}</nav>
+ {demo?<Link className="exit" href="/login">Exit preview <ArrowUpRight size={16}/></Link>:<Logout/>}
+ </div></header>;
 }
