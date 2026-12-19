@@ -73,3 +73,72 @@ input:focus,textarea:focus,select:focus{border-color:#597654;box-shadow:0 0 0 4p
  .mast .home{width:44px}
  .credentials h1{font-size:38px}
 }
+/* Shared motion rhythm and navigation */
+:root{--ease:cubic-bezier(.2,.8,.2,1)}
+.letters{animation-duration:.85s;animation-delay:1.65s}
+.mast nav{position:relative;display:grid;grid-template-columns:repeat(3,1fr);isolation:isolate;box-shadow:inset 0 1px 4px #2037270b}
+.mast nav a[aria-current],.mast nav a[aria-current]:before{background:transparent}
+.slider{position:absolute;left:5px;top:5px;bottom:5px;width:calc((100% - 16px)/3);border-radius:50px;background:var(--ink);box-shadow:0 3px 9px #1c332033;transition:transform .47s var(--ease);z-index:-1}
+[data-active=shelf] .slider{transform:translateX(calc(100% + 3px))}
+[data-active=routine] .slider{transform:translateX(calc(200% + 6px))}
+.mast nav a svg,.account button svg{transition:transform .32s var(--ease)}
+.mast nav a:hover svg,.account button:hover svg{transform:translateY(-2px) rotate(-8deg)}
+/* Botanical print behind a circular glass lens */
+.intro{isolation:isolate;position:relative;overflow:hidden;display:flex;align-items:center;min-height:250px;padding:34px 5%;color:#fffcf1;background:#173f2d;border-radius:32px;margin-bottom:26px;--print:url(/still0.webp);--scene:53%}
+.intro-Profile{--print:url(/still2.webp);--scene:44%}
+.intro-Routine{--print:url(/water.webp);--scene:60%}
+.intro:before,.intro:after{content:"";position:absolute;inset:0;z-index:-1}
+.intro:before{background:linear-gradient(95deg,#153c2e 8%,#283f2bdd 38%,#63714b22 85%),url(/water.webp) center/cover;animation:drift 16s ease-in-out alternate infinite}
+.intro:after{background:radial-gradient(360px circle at var(--glint,72%) 32%,#fff6ce30,transparent);pointer-events:none}
+.intro-text{width:60%;animation:unfold .65s var(--ease) both}
+.intro-text span{display:flex;gap:9px;align-items:center;text-transform:uppercase;letter-spacing:.18em;font-size:11px;font-weight:560;color:#e2e8c8}
+.account .intro h1{display:block;color:inherit;overflow:visible;min-height:0;background:none;padding:0;border-radius:0;margin:15px 0 8px;font-size:clamp(56px,6.6vw,94px);line-height:1;letter-spacing:-.04em}
+.account .intro h1:before{content:none}
+.intro em{font-weight:400;color:#f5eed6}
+.account .intro p{color:#eef0de;margin:0;font-size:15px}
+.lens{position:absolute;width:min(34%,370px);aspect-ratio:1;right:8%;top:50%;translate:0 -50%;border:1px solid #fff9;border-radius:50%;padding:13px;background:#fff2;box-shadow:0 0 0 26px #fffbdf1f,0 0 0 27px #fffbdf63,0 0 0 64px #fffbdf12,0 0 0 65px #fff4;animation:focus-in .85s var(--ease) both}
+.lens i{display:block;border-radius:inherit;width:100%;height:100%;background:var(--print) center var(--scene)/cover;box-shadow:inset 0 0 30px #19351f33;transition:transform 1s var(--ease)}
+.intro:hover .lens i{transform:scale(1.045)}
+@keyframes focus-in{from{opacity:0;transform:scale(.88) rotate(-7deg)}}
+@keyframes unfold{from{opacity:0;transform:translateY(13px)}}
+@keyframes settle{from{opacity:0;transform:translateY(16px) scale(.985)}}
+@keyframes wipe{from{clip-path:inset(0 0 100% round 34px)}to{clip-path:inset(0 round 34px)}}
+.ready .still-life{animation:wipe .85s var(--ease) both}
+.ready .still-life p{animation:unfold .7s .3s var(--ease) both}
+.credentials form{animation:unfold .42s var(--ease)}
+.account .products article{animation:settle .48s var(--ease) backwards;transition:translate .34s var(--ease),box-shadow .34s,border-color .3s}
+.products article:nth-child(4n+2){animation-delay:55ms}
+.products article:nth-child(4n+3){animation-delay:110ms}
+.products article:nth-child(4n){animation-delay:165ms}
+.products article:hover{box-shadow:0 14px 35px #343e261a}
+.sample-photo{overflow:hidden;position:relative;isolation:isolate}
+.sample-photo:before{content:"";position:absolute;inset:0;background:inherit;transition:transform .7s var(--ease)}
+.products article:hover .sample-photo:before{transform:scale(1.065)}
+.products .see-product{display:flex;justify-content:space-between;padding-inline:20px}
+.see-product:after{content:"↗";font-size:18px;transition:translate .28s var(--ease)}
+.see-product:hover:after{translate:3px -2px}
+.products .see-product:hover{background:var(--ink);color:ivory}
+.products article>div:last-child button{border:0;font-size:13px;color:var(--secondary)}
+.account .assessment fieldset{transition:border-color .25s,box-shadow .25s}
+.assessment fieldset:focus-within legend span{background:var(--ink);color:ivory}
+dialog[open],details[open]>*:not(summary){animation:unfold .32s var(--ease)}
+@media(min-width:761px){
+ .sample .shelf>fieldset{display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:center}
+ .sample .shelf>fieldset>*{grid-column:1/-1;min-width:0}
+ .sample .shelf>fieldset>.demo-search{grid-column:1;grid-row:1;margin:0}
+ .sample .shelf>fieldset>.collection-tools{grid-column:2;grid-row:1;margin:0}
+ .sample .chips{margin-top:20px}
+ .sample .products{margin-top:20px}
+}
+@media(max-width:760px){
+ .mast nav{position:fixed}
+ .mast nav a{width:100%;padding-inline:0}
+ .intro{min-height:178px;padding:23px 6%;border-radius:23px;margin-bottom:16px}
+ .intro-text{width:69%}
+ .intro-text span{font-size:9px;letter-spacing:.12em}
+ .account .intro h1{font-size:clamp(36px,10.5vw,54px)}
+ .account .intro p{font-size:12px;max-width:90%}
+ .lens{width:48%;right:-16%;padding:6px}
+ .intro:before{background:linear-gradient(90deg,#163b2e 5%,#304529de 64%,#63714b22),url(/water.webp) center/cover}
+}
+@media(prefers-reduced-motion:reduce){.products article:hover,.intro:hover .lens i,.products article:hover .sample-photo:before{transform:none;translate:none}}

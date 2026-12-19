@@ -1,3 +1,4 @@
+import {PageIntro} from "@/components/page-intro";
 import {AppNavigation} from "@/components/navigation";
 import {ProfileForm} from "@/components/profile-form";
 import {ShelfView} from "@/components/shelf-view";
@@ -27,7 +28,7 @@ export default async function Preview({searchParams}:{searchParams:Promise<{view
  const values=Object.fromEntries(fields.map(f=>[f,""]));
  return <><AppNavigation demo={active}/><main className="account sample">
  <aside>Interactive preview · Sample data resets when you leave this page.</aside>
- {active==="profile"?<><h1>My Profile</h1><ProfileForm preview email="demo@example.com" initial={{...values,full_name:"Mira",skinType:"Combination",skinGoals:"Hydration"}}/></>:
+ {active==="profile"?<><PageIntro page="Profile"/><ProfileForm preview email="demo@example.com" initial={{...values,full_name:"Mira",skinType:"Combination",skinGoals:"Hydration"}}/></>:
  active==="routine"?<RoutineEditor preview state={{choices,drafts:choices.map(c=>initial(c,c.periods[0])),saved:false,method:"rules",skipped:0}}/>:
  <ShelfView preview owned={owned} catalogue={[]} development={false} categories={Object.entries(groups).map(([slug,name])=>({slug,name,parent_slug:null}))}/>}
  </main></>

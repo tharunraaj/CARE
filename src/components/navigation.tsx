@@ -11,7 +11,7 @@ export function AppNavigation({demo}:{demo?:string}){
  const current=demo||path.slice(1);
  return <header className="mast"><div>
  <Link className="home" href={demo?"/preview":"/profile"}><CareLogo/></Link>
- <nav aria-label="Main" data-active={current}>{pages.map(([slug,label,Icon])=>
+ <nav aria-label="Main" data-active={current}><span aria-hidden="true" className="slider"/>{pages.map(([slug,label,Icon])=>
  <Link key={slug} href={demo?"/preview?view="+slug:"/"+slug} aria-current={current===slug?"page":undefined}>
  <Icon size={17}/>{label}</Link>)}</nav>
  {demo?<Link className="exit" href="/login">Exit preview <ArrowUpRight size={16}/></Link>:<Logout/>}

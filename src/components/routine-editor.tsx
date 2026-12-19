@@ -1,5 +1,6 @@
 "use client";
 
+import {PageIntro} from "@/components/page-intro";
 import {Sun,Moon,CalendarDays} from "lucide-react";
 import { useState,useTransition } from "react";
 import { Picture } from "./product-info";
@@ -67,7 +68,7 @@ export function RoutineEditor({state,preview}:{state:State;preview?:boolean}){
  const eligible=choices.filter(c=>!c.blocked);
  const addable=eligible.filter(c=>visible(c)&&c.periods.some(period=>!steps.some(s=>s.id===c.id&&s.period===period)));
  return <section className="shelf routine">
-   <h1>My Routine</h1>
+   <PageIntro page="Routine"/>
    <p>{choices.length} shelf products · {eligible.length} eligible · {choices.length-eligible.length} excluded · {steps.length} steps across all categories</p>
    {!!choices.length&&!eligible.length&&<p role="alert">No products can be scheduled yet. <a href="/profile">Check My Profile</a> for inaccurate exclusions. Keep real allergies listed.</p>}
    {!choices.length&&<p>Your shelf is empty. <a href="/shelf">View My Shelf</a></p>}

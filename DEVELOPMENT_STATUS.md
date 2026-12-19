@@ -95,3 +95,7 @@ Phase 1 rechecked with npm ls --depth=0, TypeScript and HTTP 200. Supabase SSR 0
 This private copy is based on Vanshikha Nagarajan's CARE at 4a9ff73. Local configuration and source history were excluded. Run npm ci and npm run dev, then open /preview to explore sample data without Supabase. Preview edits reset on navigation. The authenticated routes still require a separately configured project. Sample photographs are generated illustrations, not product evidence.
 
 The preview shares the profile, shelf, and routine components. Typecheck and ESLint passed. Headless Chrome checked login, shelf, profile and routine at 1440 and 390 pixels with reduced motion, including product search and opening details. No authenticated database tests or live catalogue writes were performed.
+
+## Motion and layout refinement
+
+Added shared illustrated headers, a sliding navigation indicator, sequenced shelf results, a quicker opening and focus and hover transitions. Preserved the existing palette and motion preference handling. TypeScript and ESLint reported no errors. Headless Chrome rendered login, preview profile, shelf and routine at 1440 and 390 pixels in both motion modes without horizontal overflow. Search and product details passed. Live account flows remain untested.

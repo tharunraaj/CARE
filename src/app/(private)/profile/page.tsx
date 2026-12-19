@@ -1,3 +1,4 @@
+import {PageIntro} from "@/components/page-intro";
 import { ProfileForm } from "@/components/profile-form";
 import { requireAccount } from "@/server/session";
 import { fields } from "@/lib/profile";
@@ -17,5 +18,5 @@ export default async function Profile() {
   for (const key of ["allergies","avoid"]) {
     values[key] = data?.user_exclusions.filter(row => row.kind === key).map(row => row.label).sort().join("\n") ?? "";
   }
-  return <><h1>My Profile</h1><ProfileForm email={user.email ?? ""} initial={values} /></>;
+  return <><PageIntro page="Profile"/><ProfileForm email={user.email ?? ""} initial={values} /></>;
 }

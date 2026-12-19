@@ -23,9 +23,9 @@ export function CareLogo({draw=false}:{draw?:boolean}){
     <mask id={id+"draw"} maskUnits="userSpaceOnUse" x="110" y="100" width="340" height="270">
      <g fill="none" stroke="white" strokeWidth="13" strokeLinecap="round">
        {([["M273 246C252 266 239 242 271 233C321 224 363 279 281 303C254 310 255 327 280 334C294 336 293 352 280 352C267 352 268 337 280 334C307 326 306 311 280 303C258 297 233 286 233 266H312",.5,2.3],...branches] as const).map(([d,start,duration])=>
-        <path key={d} d={d} pathLength="1" strokeDasharray="1" style={{animation:"ink "+duration+"s "+start+"s ease-in-out both"}}/>)}
+        <path key={d} d={d} pathLength="1" strokeDasharray="1" style={{animation:"ink "+duration+"s "+start*.72+"s ease-in-out both"}}/>)}
      </g>
-     {nodes.map(([x,y,t])=><circle key={x} cx={x} cy={y} r="15" fill="white" style={{animation:"bloom .36s "+t+"s both",transformOrigin:x+"px "+y+"px"}}/>)}
+     {nodes.map(([x,y,t])=><circle key={x} cx={x} cy={y} r="15" fill="white" style={{animation:"bloom .36s "+t*.72+"s both",transformOrigin:x+"px "+y+"px"}}/>)}
     </mask>
     <clipPath id={id+"letters"}><rect x="114" y="377" width="332" height="73"/></clipPath>
    </defs>
@@ -40,8 +40,8 @@ export function OpeningExperience({children,skip=false,signed=false}:{children:R
    let seen=skip||matchMedia("(prefers-reduced-motion: reduce)").matches;
    try{seen||=!!sessionStorage.getItem("care-opening");}catch{}
    const start=setTimeout(()=>{try{sessionStorage.setItem("care-opening","seen");}catch{} if(seen)end();else set("draw");},0);
-   const hold=setTimeout(()=>{if(!seen)set(s=>s==="draw"?"hold":s);},3600);
-   const done=setTimeout(end,4500);
+   const hold=setTimeout(()=>{if(!seen)set(s=>s==="draw"?"hold":s);},2700);
+   const done=setTimeout(end,3250);
    return ()=>{clearTimeout(start);clearTimeout(hold);clearTimeout(done);};
  },[signed,skip]);
  function finish(){if(signed)location.replace("/profile");else set("ready");}

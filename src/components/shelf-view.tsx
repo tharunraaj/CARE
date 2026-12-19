@@ -1,5 +1,6 @@
 "use client";
 
+import {PageIntro} from "@/components/page-intro";
 import { ScanBarcode,Plus,Search } from "lucide-react";
 import { useCallback, useRef, useState, useTransition } from "react";
 import { ownedItem, type Category, type Details, type Item, type Owned } from "@/lib/shelf";
@@ -96,7 +97,7 @@ export function ShelfView({owned:original,catalogue,categories,development,previ
   const status=<>{busy&&<p role="status">{pending?"Saving…":"Looking up product…"}</p>}
     {error&&<p role="alert">{error}</p>}</>;
   return <div className="shelf">
-    <h1>My Shelf</h1>
+    <PageIntro page="Shelf"/>
     <fieldset disabled={busy}>
       <div className="collection-tools flex flex-wrap gap-2">
         <button aria-pressed={!browse} onClick={()=>reset(false)}>Owned ({owned.length})</button>
@@ -128,7 +129,7 @@ export function ShelfView({owned:original,catalogue,categories,development,previ
       {!panel&&status}
       {notice&&<p role="status">{notice}</p>}
       {!items.length&&<p>{!browse&&!owned.length?"Your shelf is empty. Browse the catalogue or add your first product manually.":"No matches. Try another search or clear the filters."}</p>}
-      <div className="products">
+      <div className="products" key={category+":"+sub+":"+browse}>
         {items.map(item=>{
           const row=onShelf(item);
           return <article key={item.id} className="flex min-w-0 flex-col gap-2 rounded-xl border border-[#cbd8cc] bg-white/60 p-4">
@@ -136,7 +137,7 @@ export function ShelfView({owned:original,catalogue,categories,development,previ
             <span className="maker">{item.brand}</span><strong>{item.name}</strong><small>{item.size_text} {item.barcode}</small>
             {item.verification_status==="unreviewed"&&<small>Pending verification</small>}
             {row?.notes&&<span className="whitespace-pre-wrap">{row.notes}</span>}
-            <button className="mt-auto" onClick={()=>row&&!row.product_id&&!browse?show({kind:"private",row}):lookup("products/"+item.id)}>Details</button>
+            <button className="mt-auto see-product" onClick={()=>row&&!row.product_id&&!browse?show({kind:"private",row}):lookup("products/"+item.id)}>Details</button>
             {row ? browse?<span>On your shelf</span>:<div className="flex gap-2">
               <button onClick={()=>show({kind:row.product_id?"edit":"manual",row})}>Edit</button>
               <button onClick={()=>show({kind:"remove",row})}>Remove</button></div>:
