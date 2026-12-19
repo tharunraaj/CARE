@@ -108,3 +108,6 @@ TypeScript and ESLint passed. Isolated Chrome loaded the model at 1366 and 390 p
 
 ## CARE pointer
 Added a forest green pointer with an ivory edge and olive shadow. Lint and typecheck passed. Chrome decoded the SVG and confirmed desktop styles on the page, hero words and links, with native touch defaults after fixing the hero override. Physical cursor appearance on other platforms remains unverified.
+
+## Wheel scrolling
+Lenis smooths wheel input, leaves touch native and switches off for reduced motion. Lint and typecheck passed. Chrome scrolled through 388, 468 and 500 px for a 500 px wheel input and removed Lenis on reduced motion. Physical trackpad testing remains outstanding.
