@@ -105,3 +105,6 @@ Added shared illustrated headers, a sliding navigation indicator, sequenced shel
 The homepage now opens with the original animated CARE logo, then presents an interactive serum bottle and direct access to the sample app. Profile, Shelf and Routine share the React Bits Dock. The login route remains available for configured accounts, outside the showcase flow. React Bits components were adapted from https://github.com/DavidHDev/react-bits with the license in src/components/bits/LICENSE.md. The local Three.js model depicts a fictional product.
 
 TypeScript and ESLint passed. Isolated Chrome loaded the model at 1366 and 390 pixels, displayed the scroll reveal and opened all three preview modes via the Dock. No live account data was used. Physical device testing remains outstanding.
+
+## CARE pointer
+Added a forest green pointer with an ivory edge and olive shadow. Lint and typecheck passed. Chrome decoded the SVG and confirmed desktop styles on the page, hero words and links, with native touch defaults after fixing the hero override. Physical cursor appearance on other platforms remains unverified.
