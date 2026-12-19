@@ -1,2 +1,2 @@
-import Login from "./login/page";
-export default function Home(){return <Login searchParams={Promise.resolve({})}/>;}
+import {Showcase} from "@/components/showcase";
+export default function Home(){return <Showcase/>;}

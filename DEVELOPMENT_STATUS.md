@@ -99,3 +99,9 @@ The preview shares the profile, shelf, and routine components. Typecheck and ESL
 ## Motion and layout refinement
 
 Added shared illustrated headers, a sliding navigation indicator, sequenced shelf results, a quicker opening and focus and hover transitions. Preserved the existing palette and motion preference handling. TypeScript and ESLint reported no errors. Headless Chrome rendered login, preview profile, shelf and routine at 1440 and 390 pixels in both motion modes without horizontal overflow. Search and product details passed. Live account flows remain untested.
+
+## Public product showcase
+
+The homepage now opens with the original animated CARE logo, then presents an interactive serum bottle and direct access to the sample app. Profile, Shelf and Routine share the React Bits Dock. The login route remains available for configured accounts, outside the showcase flow. React Bits components were adapted from https://github.com/DavidHDev/react-bits with the license in src/components/bits/LICENSE.md. The local Three.js model depicts a fictional product.
+
+TypeScript and ESLint passed. Isolated Chrome loaded the model at 1366 and 390 pixels, displayed the scroll reveal and opened all three preview modes via the Dock. No live account data was used. Physical device testing remains outstanding.

@@ -1,19 +1,26 @@
 "use client";
 import Link from "next/link";
-import {usePathname} from "next/navigation";
-import {CircleUserRound,ShelvingUnit,CalendarDays,ArrowUpRight} from "lucide-react";
+import {usePathname,useRouter} from "next/navigation";
+import {CircleUserRound,ShelvingUnit,CalendarDays,ArrowUpLeft} from "lucide-react";
 import {CareLogo} from "./brand";
 import {Logout} from "./auth-form";
+import Dock from "./bits/Dock";
 
-const pages=[["profile","My Profile",CircleUserRound],["shelf","My Shelf",ShelvingUnit],["routine","My Routine",CalendarDays]] as const;
-export function AppNavigation({demo}:{demo?:string}){
- const path=usePathname();
+const pages=[["profile","Profile",CircleUserRound],["shelf","Shelf",ShelvingUnit],["routine","Routine",CalendarDays]] as const;
+export function CareDock({demo}:{demo?:string}){
+ const path=usePathname(),router=useRouter();
  const current=demo||path.slice(1);
- return <header className="mast"><div>
- <Link className="home" href={demo?"/preview":"/profile"}><CareLogo/></Link>
- <nav aria-label="Main" data-active={current}><span aria-hidden="true" className="slider"/>{pages.map(([slug,label,Icon])=>
- <Link key={slug} href={demo?"/preview?view="+slug:"/"+slug} aria-current={current===slug?"page":undefined}>
- <Icon size={17}/>{label}</Link>)}</nav>
- {demo?<Link className="exit" href="/login">Exit preview <ArrowUpRight size={16}/></Link>:<Logout/>}
- </div></header>;
+ return <Dock className="care-dock" baseItemSize={62} panelHeight={78} gap={9} magnification={79}
+   roundness={.83} theme="light" showLabels={false} showIndicators={false} accentColor="#526844"
+   items={pages.map(([slug,label,Icon])=>({
+     label,active:slug===current,className:slug===current?"selected":"",
+     icon:<span className="dock-symbol"><Icon size={22}/>{label}</span>,
+     onClick:()=>router.push(demo?"/preview?view="+slug:"/"+slug)
+   }))}/>;
+}
+export function AppNavigation({demo}:{demo?:string}){
+ return <><header className="mast"><div>
+ <Link className="home" href="/"><CareLogo/></Link>
+ {demo?<Link className="exit" href="/"><ArrowUpLeft size={16}/>Home</Link>:<Logout/>}
+ </div></header><CareDock demo={demo}/></>;
 }
