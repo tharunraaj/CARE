@@ -111,3 +111,6 @@ Added a forest green pointer with an ivory edge and olive shadow. Lint and typec
 
 ## Wheel scrolling
 Lenis smooths wheel input, leaves touch native and switches off for reduced motion. Lint and typecheck passed. Chrome scrolled through 388, 468 and 500 px for a 500 px wheel input and removed Lenis on reduced motion. Physical trackpad testing remains outstanding.
+
+## Click feedback
+Two sage rings expand to a 26 px outer diameter with 3 px borders. Used a 100 ms stagger and 460 ms duration from the written brief and design judgment. The library preview was unavailable for timing comparison. Lint and typecheck passed. Local Chrome verified ring dimensions, delay, pointer transparency, cleanup and reduced motion.
